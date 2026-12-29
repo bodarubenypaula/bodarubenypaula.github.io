@@ -24,12 +24,12 @@
   --tinta-suave:#8a7d70;
   --foil:#F8EAD3;           /* trazo claro de los adornos (en lugar del dorado) */
   --ruido:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --fuente-titulo:'Great Vibes',Georgia,serif;
-  --fuente-texto:'Monserrat',system-ui,sans-serif;
+  --fuente-titulo:'Cormorant Garamond',Georgia,serif;
+  --fuente-texto:'Jost',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--fondo);color:var(--tinta);font-family:var(--fuente-texto);font-weight:300;line-height:1.6;
+body{background:var(--fondo);color:var(--tinta);font-family:var(--fuente-texto);font-weight:400;font-size:1.08rem;line-height:1.6;
   padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
 body.bloqueado{height:100vh;overflow:hidden}
 h1,h2,h3{font-family:var(--fuente-titulo);font-weight:400;line-height:1.1}
@@ -42,36 +42,40 @@ p{max-width:44ch;margin:0 auto 14px}
 .btn.sec{background:transparent;color:var(--primario);border:1px solid var(--primario)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 
-/* ===== Portada: invitación de dos puertas con sello de lacre ===== */
-#portada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--fondo) var(--ruido);
-  transition:opacity .9s 1.7s,visibility 0s 2.6s}
-#portada .escena{perspective:1400px}
-.carta{position:relative;width:min(80vw,330px);aspect-ratio:3/4;transform-style:preserve-3d}
-.interior{position:absolute;inset:0;background:var(--papel) var(--ruido);display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:8px;text-align:center;border-radius:3px;box-shadow:0 12px 34px rgba(60,70,40,.3);color:var(--tinta-suave)}
-.interior .tit{font:400 2.4rem/1.05 var(--fuente-titulo);color:var(--primario)}
-.interior .tit span{display:block;font-style:italic;font-size:.6em;color:var(--acento)}
-.mitad{position:absolute;top:0;bottom:0;width:50%;background:var(--primario-suave) var(--ruido);backface-visibility:hidden;
-  box-shadow:0 12px 34px rgba(60,70,40,.3);transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
-.mitad.izq{left:0;transform-origin:left center;border-radius:3px 0 0 3px}
-.mitad.der{right:0;transform-origin:right center;border-radius:0 3px 3px 0}
-.arte{position:absolute;inset:0;padding:6% 0}.arte svg{width:100%;height:100%}.mitad.der .arte svg{transform:scaleX(-1)}
-.hendidura{position:absolute;top:2%;bottom:2%;left:calc(50% - 1px);width:2px;z-index:2;background:linear-gradient(transparent,var(--foil),transparent);
-  box-shadow:0 0 12px 2px var(--foil);transition:opacity .5s}
-#sello{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border:0;cursor:pointer;
-  border-radius:48% 52% 46% 54%/52% 46% 54% 48%;color:var(--fondo);font:italic 500 1.7rem var(--fuente-titulo);text-shadow:0 1px 1px rgba(0,0,0,.35);
+/* ===== Portada: sobre con sello de lacre ===== */
+#portada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--fondo) var(--ruido);perspective:1600px;cursor:pointer;
+  transition:opacity .9s 2.4s,visibility 0s 3.3s}
+.sobre{position:relative;width:min(100vw,520px);height:100%;background:var(--papel) var(--ruido);box-shadow:0 0 40px rgba(60,70,40,.22);overflow:hidden}
+.lineas{position:absolute;inset:0;width:100%;height:100%}
+.lineas path{fill:none;stroke:var(--acento-suave);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.salida{position:absolute;top:12%;left:0;right:0;text-align:center;color:var(--tinta-suave)}
+.salida .tit{font:400 2.7rem/1.05 var(--fuente-titulo);color:var(--primario);margin:6px 0}
+.salida .tit span{display:block;font-style:italic;font-size:.6em;color:var(--acento)}
+.flap{position:absolute;top:0;left:0;right:0;height:49%;z-index:2;transform-origin:top center;background:var(--papel) var(--ruido);
+  clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);transition:transform 1.2s cubic-bezier(.6,0,.3,1) .25s}
+.fl{position:absolute;width:min(48vw,230px);pointer-events:none}.fl svg{display:block;width:100%;height:auto}
+.fl-tl{top:0;left:0;transform:rotate(180deg)}.fl-br{bottom:0;right:0}
+#sello{position:absolute;z-index:3;left:50%;top:48%;translate:-50% -50%;width:104px;height:104px;border:0;cursor:pointer;display:grid;place-items:center;
+  border-radius:48% 52% 46% 54%/52% 46% 54% 48%;
   background:radial-gradient(circle at 35% 30%,var(--acento-suave),var(--acento) 55%,color-mix(in srgb,var(--acento) 70%,#000));
   box-shadow:0 5px 14px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25);animation:pulso 2.4s ease-in-out infinite}
 #sello::after{content:"";position:absolute;inset:9px;border-radius:inherit;border:1.5px solid rgba(255,255,255,.35)}
-#portada .toca{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:var(--tinta-suave);font-size:.95rem}
-#portada .nombre-inv{position:absolute;top:7%;left:0;right:0;text-align:center;color:var(--primario);font:italic 1.7rem var(--fuente-titulo);padding:0 20px}
-#portada.abierta{opacity:0;visibility:hidden}
-#portada.abierta .izq{transform:rotateY(-105deg)}
-#portada.abierta .der{transform:rotateY(105deg)}
-#portada.abierta .hendidura{opacity:0}
-#portada.abierta #sello{animation:none;transform:scale(1.3) rotate(10deg);opacity:0;transition:transform .6s,opacity .6s}
-#portada.abierta .toca,#portada.abierta .nombre-inv{opacity:0;transition:opacity .4s}
+#sello::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--acento);animation:anillo 2s ease-out infinite}
+#sello svg{width:54%;height:54%}
+#portada .toca{position:absolute;z-index:3;bottom:10%;left:0;right:0;text-align:center;color:var(--primario);font-size:1.25rem;font-weight:500}
+#portada .nombre-inv{position:absolute;z-index:3;top:5%;left:0;right:0;text-align:center;color:var(--primario);font:italic 1.8rem var(--fuente-titulo);padding:0 20px}
+#portada.abierta{opacity:0;visibility:hidden;cursor:default}
+#portada.abierta .flap{transform:rotateX(-180deg)}
+#portada.abierta #sello{animation:none;transform:scale(1.4) rotate(12deg);opacity:0;transition:transform .5s,opacity .5s}
+#portada.abierta .toca,#portada.abierta .nombre-inv{opacity:0;transition:opacity .3s}
 @keyframes pulso{50%{transform:scale(1.07)}}
+@keyframes anillo{from{transform:scale(.85);opacity:.9}to{transform:scale(1.4);opacity:0}}
+/* guía para quien no sabe que debe deslizar */
+.deslizar{margin-top:26px;color:var(--primario);font-size:1.2rem;font-weight:500;text-align:center;transition:opacity .4s}
+.deslizar b{display:block;font-size:2.2rem;line-height:1;animation:rebote 1.4s ease-in-out infinite}
+.deslizar.oculto{opacity:0;pointer-events:none}
+@keyframes rebote{50%{transform:translateY(9px)}}
+#sig{display:none;position:fixed;left:50%;translate:-50% 0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;padding:13px 28px;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
 /* ===== Inicio ===== */
 #inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:40px}
@@ -158,17 +162,20 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
 <body class="bloqueado">
 <canvas id="petalos" aria-hidden="true"></canvas>
 
-<!-- Portada: invitación de dos puertas -->
+<!-- Portada: sobre con sello -->
 <div id="portada">
-  <div class="nombre-inv" id="nombre-inv"></div>
-  <div class="escena"><div class="carta">
-    <div class="interior"><small>Nos casamos</small><div class="tit" data-b="titulo">Paula <span>y</span> Ruben</div><small data-b="fechaCorta"></small></div>
-    <div class="mitad izq"><div class="arte"></div></div>
-    <div class="mitad der"><div class="arte"></div></div>
-    <div class="hendidura"></div>
-    <button id="sello" aria-label="Abrir invitación">P&amp;R</button>
-  </div></div>
-  <div class="toca">Toca el sello para abrir</div>
+  <div class="sobre">
+    <div class="nombre-inv" id="nombre-inv"></div>
+    <div class="salida"><small>Nos casamos</small><div class="tit" data-b="titulo">Paula <span>y</span> Ruben</div><small data-b="fechaCorta"></small></div>
+    <svg class="lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62L50 52L100 62"/></svg>
+    <div class="fl fl-br"></div>
+    <div class="flap">
+      <svg class="lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74L50 99L100 74"/></svg>
+      <div class="fl fl-tl"></div>
+    </div>
+    <button id="sello" aria-label="Abrir invitación"><svg viewBox="0 0 40 40" aria-hidden="true" fill="#F8EAD3" stroke="#F8EAD3" stroke-linecap="round"><path d="M20 35V10" fill="none" stroke-width="1.5"/><ellipse cx="13" cy="26" rx="6" ry="2.6" transform="rotate(-45 13 26)"/><ellipse cx="27" cy="26" rx="6" ry="2.6" transform="rotate(45 27 26)"/><ellipse cx="13" cy="18" rx="6" ry="2.6" transform="rotate(-45 13 18)"/><ellipse cx="27" cy="18" rx="6" ry="2.6" transform="rotate(45 27 18)"/><ellipse cx="20" cy="8" rx="2.4" ry="5"/></svg></button>
+    <div class="toca">👆 Toca el sobre para abrirlo</div>
+  </div>
 </div>
 
 <main>
@@ -177,6 +184,7 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
     <p class="subt">Nos casamos</p>
     <h1 data-b="titulo">Paula <span>y</span> Ruben</h1>
     <p class="fecha-chica" data-b="fechaCorta">6 de febrero de 2027</p>
+    <div class="deslizar" id="deslizar"><span>Desliza hacia abajo</span><b>⌄</b></div>
   </section>
 
   <section id="historia">
@@ -267,13 +275,14 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
 </dialog>
 <footer>Hecho con cariño para Paula y Ruben</footer>
 
+<button class="btn" id="sig">Seguir ↓</button>
 <button id="musica" aria-label="Activar o silenciar la música">🔊</button>
 <audio id="audio" loop></audio>
 
 <script>
 /* ====== DATOS: edita aquí textos, fotos y enlaces ====== */
 const CONFIG = {
-  titulo: 'Paula Gabriela<span>y</span> Ruben Ernesto',
+  titulo: 'Paula <span>y</span> Ruben',
   fechaCorta: 'Sábado 6 de febrero de 2027',
   horaTexto: 'Sábado, 7:00 de la noche',
   lugarNombre: 'Iglesia Espíritu Santo',
@@ -282,9 +291,9 @@ const CONFIG = {
   fechaISO: '2027-02-06T19:00:00-04:00', // hora de Venezuela (UTC-4)
   anio: 2027, mes: 2, dia: 6,            // para el calendario
   vestNota: 'Te sugerimos tonos suaves; evita el blanco.',
-  frase1: 'De un libro de termodinámica al altar: comprobamos que, en el sistema correcto, el amor no tiene pérdidas de energía',
-  frase2: 'Con el corazón lleno de gratitud y el alma en calma, queremos compartir contigo el inicio de nuestro para siempre',
-  frase3: 'Que lo que Dios y la UNEXPO una no pueda nada separarlo',
+  frase1: '[Frase 1: cómo empezó su historia]',
+  frase2: '[Frase 2: unas líneas de los novios a sus invitados]',
+  frase3: '[Frase 3: con la bendición de Dios y de nuestras familias…]',
   frase4: 'Las mejores historias se celebran juntas',
   premioJuego: 'Y gánate algo para tu mesa el día de la boda.',
   premioQuiz: 'Los que más puntos saquen se llevan un premio.',
@@ -296,14 +305,15 @@ const CONFIG = {
     {q:'[Pregunta 4]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:0},
     {q:'[Pregunta 5]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:1}
   ],
-  rsvpImg: { si:'asiste.png', no:'no_asiste.png' }, // imagen al confirmar
-  
-  juego: { ruben:'ruben.png', paula:'paula.png', cameo:'bonjovi.png', toddy:'toddy.png', recorteCircular:true,
+  rsvpImg: { si:'img/asiste.png', no:'img/no_asiste.png' }, // imagen al confirmar
+  // Juego: imágenes de las cabezas (PNG cuadrado, mejor con fondo transparente). Respeta mayúsculas y minúsculas.
+  juego: { ruben:'img/ruben.png', paula:'img/paula.png', cameo:'img/bonjovi.png', toddy:'img/toddy.png', recorteCircular:true,
            cameoTexto:["You're half way there.","Keep the faith!"] },
-  
-  fotos: { principal: 'portada.png', historia: 'historia.png', cierre: 'conlamambera.png', iglesia: 'iglesia.png' },
-  musica: 'always.mp3',        
-  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwYmpPTxJuiK00chVl9m_tDQKJh_Klf7FAO88DqrWutVQ_feKMdpIjbRGzqU8L_L6du/exec',      
+  // Fotos: pon la ruta, ej. 'img/principal.jpg'. Vacío = se ve el placeholder.
+  fotos: { principal: '', historia: '', cierre: '', iglesia: 'img/iglesia.png' },
+  musica: '',        // ej. 'audio/cancion.mp3' (vacío = sin música)
+  rsvpUrl: '',       // URL del Apps Script que guarda en Google Sheet
+  vapidPublicKey: '' // clave pública para notificaciones push
 };
 
 /* ---- Texto y fotos desde CONFIG ---- */
@@ -402,20 +412,30 @@ function musica(on){sonando=on;btnMus.textContent=on?'\ud83d\udd0a':'\ud83d\udd0
 /* ---- Portada: rama de olivo con flores (SVG generado) ---- */
 (function(){
   const P=t=>[(1-t)*(1-t)*96+2*(1-t)*t*18+t*t*26,(1-t)*(1-t)*150+2*(1-t)*t*140+t*t*52],R=Math.PI/180;
-  let o='<svg viewBox="0 0 100 200" aria-hidden="true"><g stroke="var(--foil)" fill="var(--foil)" stroke-linecap="round"><path d="M96 150Q18 140 26 52" fill="none" stroke-width="1.2"/>';
-  for(let i=1;i<=10;i++){const t=i/11,[x,y]=P(t),[x2,y2]=P(t+.01),a=Math.atan2(y2-y,x2-x)/R,s=i%2?1:-1,th=a+s*50,len=8+(1-t)*3;
-    o+='<ellipse cx="'+(x+Math.cos(th*R)*len).toFixed(1)+'" cy="'+(y+Math.sin(th*R)*len).toFixed(1)+'" rx="'+len.toFixed(1)+'" ry="2.8" opacity=".9" transform="rotate('+th.toFixed(0)+' '+(x+Math.cos(th*R)*len).toFixed(1)+' '+(y+Math.sin(th*R)*len).toFixed(1)+')"/>';}
-  [[.3,-1],[.62,1]].forEach(([t,s])=>{const [x,y]=P(t),fx=x+s*9,fy=y-7;for(let k=0;k<5;k++)o+='<circle cx="'+(fx+Math.cos(k*1.2566)*4).toFixed(1)+'" cy="'+(fy+Math.sin(k*1.2566)*4).toFixed(1)+'" r="3.2" opacity=".85"/>';o+='<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="1.8" fill="var(--acento)"/>';});
-  o+='</g></svg>';
-  document.querySelectorAll('.mitad .arte').forEach(e=>e.innerHTML=o);
+  let o='<svg viewBox="10 30 100 130" aria-hidden="true"><path d="M96 150Q18 140 26 52" fill="none" stroke="var(--primario-suave)" stroke-width="1.4" stroke-linecap="round"/><g fill="var(--primario-suave)">';
+  for(let i=1;i<=10;i++){const t=i/11,[x,y]=P(t),[x2,y2]=P(t+.01),a=Math.atan2(y2-y,x2-x)/R,s=i%2?1:-1,th=a+s*50,len=8+(1-t)*3,cx=(x+Math.cos(th*R)*len).toFixed(1),cy=(y+Math.sin(th*R)*len).toFixed(1);
+    o+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+len.toFixed(1)+'" ry="2.8" opacity=".9" transform="rotate('+th.toFixed(0)+' '+cx+' '+cy+')"/>';}
+  o+='</g>';
+  [[.3,-1],[.62,1]].forEach(([t,s])=>{const [x,y]=P(t),fx=x+s*9,fy=y-7;o+='<g fill="var(--acento-suave)">';
+    for(let k=0;k<5;k++)o+='<circle cx="'+(fx+Math.cos(k*1.2566)*4).toFixed(1)+'" cy="'+(fy+Math.sin(k*1.2566)*4).toFixed(1)+'" r="3.2"/>';
+    o+='</g><circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="1.8" fill="var(--acento)"/>';});
+  o+='</svg>';
+  document.querySelectorAll('.fl').forEach(e=>e.innerHTML=o);
 })();
 
 /* ---- Portada ---- */
-document.getElementById('sello').onclick=()=>{
+let abierta=false;
+function abrir(){if(abierta)return;abierta=true;
   document.getElementById('portada').classList.add('abierta');
   document.body.classList.remove('bloqueado');
-  petalos(true);musica(true);setTimeout(iniciarReveal,1900);
-};
+  petalos(true);musica(true);setTimeout(iniciarReveal,2600);
+  setTimeout(()=>{sig.style.display='block';actualizaSig();},3300);}
+document.getElementById('portada').addEventListener('click',abrir);
+const sig=document.getElementById('sig');
+function actualizaSig(){sig.style.visibility=(scrollY+innerHeight>=document.documentElement.scrollHeight-120)?'hidden':'visible';
+  const d=document.getElementById('deslizar');if(d)d.classList.toggle('oculto',scrollY>80);}
+addEventListener('scroll',actualizaSig,{passive:true});
+sig.onclick=()=>scrollBy({top:innerHeight*.8,behavior:'smooth'});
 btnMus.onclick=()=>musica(!sonando);
 
 /* ---- Calendario ---- */
