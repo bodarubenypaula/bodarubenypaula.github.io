@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paula & Ruben · Nuestra boda</title>
-<meta name="theme-color" content="#9CAF88">
+<meta name="theme-color" content="#fbf8f1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ====== COLORES: cambia solo estas variables para probar paletas ====== */
 :root{
-  --primario:#556B2F;       /* verde oliva: títulos, botones */
-  --primario-suave:#9CAF88; /* verde salvia: portada, marcos, bordes */
-  --acento:#C16E4F;         /* terracota: detalles, día de la boda */
-  --acento-suave:#E09F7D;   /* rubor cálido */
-  --fondo:#F5EFE3;          /* crema natural */
-  --papel:#FFFBF4;          /* tarjetas */
-  --tinta:#4a3f35;          /* texto */
-  --tinta-suave:#8a7d70;
-  --foil:#F8EAD3;           /* trazo claro de los adornos (en lugar del dorado) */
+  --primario:#8a6d2f;       /* dorado oscuro: títulos, botones */
+  --primario-suave:#a9c1a0; /* verde salvia: hojas, detalles */
+  --acento:#d98f7a;         /* durazno rosado: día de la boda, cursivas */
+  --acento-suave:#f2c7b3;   /* durazno claro */
+  --fondo:#fbf8f1;          /* crema muy claro */
+  --papel:#fffdf8;          /* tarjetas */
+  --tinta:#5a4a36;          /* texto: marrón cálido */
+  --tinta-suave:#8b7a64;
+  --oro:#d3b05a;            /* dorado de los engranes */
+  --foil:#EBD9AE;           /* trazo claro de los adornos (en lugar del dorado) */
   --ruido:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --fuente-titulo:'Cormorant Garamond',Georgia,serif;
+  --fuente-titulo:'Noto Serif Display',Georgia,serif;
   --fuente-texto:'Jost',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
@@ -151,6 +152,15 @@ h2.vis::after{transform:scaleX(1)}
 .opc{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--primario-suave);background:var(--fondo);font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
 .opc.ok{background:var(--primario);color:#fff}.opc.mal{background:var(--acento);color:#fff}
 .rank ol{text-align:left;max-width:260px;margin:8px auto}
+body{background:radial-gradient(circle at 15% 0%,#fff6e6,transparent 55%),radial-gradient(circle at 90% 40%,#fdeee6,transparent 50%),var(--fondo)}
+#inicio h1{font-size:clamp(2.1rem,9.6vw,3.4rem);background:linear-gradient(180deg,#cfae55,#7d6535);-webkit-background-clip:text;background-clip:text;color:transparent}
+#inicio h1 span{-webkit-text-fill-color:var(--acento);color:var(--acento)}
+.salida .tit{font-size:clamp(1.9rem,8.6vw,2.7rem)}
+.cal{border-radius:24px}
+.cal-grid .dia{position:relative;background:radial-gradient(circle at 35% 30%,#efb09c,var(--acento));box-shadow:0 0 0 4px rgba(217,143,122,.25),0 0 18px rgba(217,143,122,.65)}
+.cal-grid .dia::after{content:"✦";position:absolute;top:-6px;right:-4px;font-size:.85rem;color:#fff}
+.engranes .g1{fill:var(--oro)}.engranes .g2{fill:#e6cf9c}
+.engranes .ador{margin:0 6px 0 0!important}.engranes .g1{margin-left:0!important}.engranes .esp{margin:0 0 0 6px!important;transform:scaleX(-1)}
 [hidden]{display:none!important}
 dialog{margin:auto;inset:0;border:0;border-radius:20px;padding:22px 18px;width:min(92vw,520px);max-height:92vh;overflow:auto;background:var(--fondo);color:var(--tinta);text-align:center}
 dialog::backdrop{background:rgba(40,35,25,.62)}
@@ -305,14 +315,14 @@ const CONFIG = {
     {q:'[Pregunta 4]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:0},
     {q:'[Pregunta 5]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:1}
   ],
-  rsvpImg: { si:'asiste.png', no:'no_asiste.png' }
+  rsvpImg: { si:'asiste.png', no:'no_asiste.png' },
   // Juego: imágenes de las cabezas (PNG cuadrado, mejor con fondo transparente). Respeta mayúsculas y minúsculas.
   juego: { ruben:'ruben.png', paula:'paula.png', cameo:'bonjovi.png', toddy:'toddy.png', recorteCircular:true,
            cameoTexto:["You're half way there.","Keep the faith!"] },
   // Fotos: pon la ruta, ej. 'img/principal.jpg'. Vacío = se ve el placeholder.
   fotos: { principal: 'portada.png', historia: 'historia.png', cierre: 'conlamambera.png', iglesia: 'iglesia.png' },
    musica: 'always.mp3',        
-  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwYmpPTxJuiK00chVl9m_tDQKJh_Klf7FAO88DqrWutVQ_feKMdpIjbRGzqU8L_L6du/exec'
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwYmpPTxJuiK00chVl9m_tDQKJh_Klf7FAO88DqrWutVQ_feKMdpIjbRGzqU8L_L6du/exec',
   vapidPublicKey: '' // clave pública para notificaciones push
 };
 
@@ -346,13 +356,14 @@ if(inv && CONFIG.rsvpUrl){
 const reducido=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const audio=document.getElementById('audio'), btnMus=document.getElementById('musica');
 
+const FLOR='<svg class="ador" viewBox="0 0 60 60" aria-hidden="true"><g fill="#9db89a"><ellipse cx="18" cy="42" rx="12" ry="4" transform="rotate(-30 18 42)"/><ellipse cx="42" cy="44" rx="12" ry="4" transform="rotate(25 42 44)"/><ellipse cx="30" cy="18" rx="10" ry="3.5" transform="rotate(-80 30 18)"/></g><circle cx="30" cy="34" r="12" fill="#f2c7b3"/><circle cx="30" cy="34" r="8" fill="#e9a58f"/><circle cx="30" cy="34" r="4" fill="#d98c76"/><circle cx="46" cy="26" r="5" fill="#fbe3d6"/><circle cx="14" cy="28" r="4" fill="#fbe3d6"/></svg>';
 function engrane(n,r,d,cls){const p=2*Math.PI/n,pts=[];
   for(let i=0;i<n;i++)[0,.1,.4,.5].forEach(k=>{const a=(i+k)*p,q=(k===.1||k===.4)?r+d:r;
     pts.push((50+q*Math.cos(a)).toFixed(1)+','+(50+q*Math.sin(a)).toFixed(1));});
   return '<svg viewBox="0 0 100 100" class="'+cls+'" aria-hidden="true"><polygon points="'+pts.join(' ')+'"/><circle cx="50" cy="50" r="'+(r*.35)+'" class="hueco"/></svg>';}
 
 document.querySelectorAll('main > section').forEach((sec,i)=>{
-  if(i && sec.id!=='personal') sec.insertAdjacentHTML('beforebegin','<div class="engranes">'+engrane(12,34,7,'g1')+engrane(8,23,7,'g2')+'</div>');
+  if(i && sec.id!=='personal') sec.insertAdjacentHTML('beforebegin','<div class="engranes">'+FLOR+engrane(12,34,7,'g1')+engrane(8,23,7,'g2')+FLOR.replace('ador','ador esp')+'</div>');
   [...sec.children].forEach((e,j)=>{e.classList.add('rev');e.style.setProperty('--d',(j*.12)+'s');});
 });
 function iniciarReveal(){
