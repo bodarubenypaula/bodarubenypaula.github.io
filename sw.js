@@ -1,8 +1,8 @@
-const CACHE = 'boda-v4';
+const CACHE = 'boda-v12';
 const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => {})))));
   self.skipWaiting();
 });
 
@@ -31,6 +31,11 @@ self.addEventListener('push', e => {
     body: d.body || 'Tienes un recordatorio de la boda',
     icon: 'icon.svg', badge: 'icon.svg', data: { url: d.url || './' }
   }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.openWindow(e.notification.data.url));
 });
 
 self.addEventListener('notificationclick', e => {
