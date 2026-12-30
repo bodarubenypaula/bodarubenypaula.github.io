@@ -282,7 +282,7 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
 <script>
 /* ====== DATOS: edita aquí textos, fotos y enlaces ====== */
 const CONFIG = {
-  titulo: 'Paula <span>y</span> Ruben',
+  titulo: 'Paula Gabriela<span>y</span> Ruben Ernesto',
   fechaCorta: 'Sábado 6 de febrero de 2027',
   horaTexto: 'Sábado, 7:00 de la noche',
   lugarNombre: 'Iglesia Espíritu Santo',
@@ -291,9 +291,9 @@ const CONFIG = {
   fechaISO: '2027-02-06T19:00:00-04:00', // hora de Venezuela (UTC-4)
   anio: 2027, mes: 2, dia: 6,            // para el calendario
   vestNota: 'Te sugerimos tonos suaves; evita el blanco.',
-  frase1: '[Frase 1: cómo empezó su historia]',
-  frase2: '[Frase 2: unas líneas de los novios a sus invitados]',
-  frase3: '[Frase 3: con la bendición de Dios y de nuestras familias…]',
+  frase1: 'De un libro de termodinámica al altar: comprobamos que, en el sistema correcto, el amor no tiene pérdidas de energía',
+  frase2: 'Con el corazón lleno de gratitud y el alma en calma, queremos compartir contigo el inicio de nuestro para siempre',
+  frase3: 'Que lo que Dios y la UNEXPO una no pueda nada separarlo',
   frase4: 'Las mejores historias se celebran juntas',
   premioJuego: 'Y gánate algo para tu mesa el día de la boda.',
   premioQuiz: 'Los que más puntos saquen se llevan un premio.',
@@ -305,14 +305,14 @@ const CONFIG = {
     {q:'[Pregunta 4]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:0},
     {q:'[Pregunta 5]', o:['[Opción A]','[Opción B]','[Opción C]'], ok:1}
   ],
-  rsvpImg: { si:'img/asiste.png', no:'img/no_asiste.png' }, // imagen al confirmar
+  rsvpImg: { si:'asiste.png', no:'no_asiste.png' }
   // Juego: imágenes de las cabezas (PNG cuadrado, mejor con fondo transparente). Respeta mayúsculas y minúsculas.
-  juego: { ruben:'img/ruben.png', paula:'img/paula.png', cameo:'img/bonjovi.png', toddy:'img/toddy.png', recorteCircular:true,
+  juego: { ruben:'ruben.png', paula:'paula.png', cameo:'bonjovi.png', toddy:'toddy.png', recorteCircular:true,
            cameoTexto:["You're half way there.","Keep the faith!"] },
   // Fotos: pon la ruta, ej. 'img/principal.jpg'. Vacío = se ve el placeholder.
-  fotos: { principal: '', historia: '', cierre: '', iglesia: 'img/iglesia.png' },
-  musica: '',        // ej. 'audio/cancion.mp3' (vacío = sin música)
-  rsvpUrl: '',       // URL del Apps Script que guarda en Google Sheet
+  fotos: { principal: 'portada.png', historia: 'historia.png', cierre: 'conlamambera.png', iglesia: 'iglesia.png' },
+   musica: 'always.mp3',        
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwYmpPTxJuiK00chVl9m_tDQKJh_Klf7FAO88DqrWutVQ_feKMdpIjbRGzqU8L_L6du/exec'
   vapidPublicKey: '' // clave pública para notificaciones push
 };
 
