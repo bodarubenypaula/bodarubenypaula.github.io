@@ -1,5 +1,5 @@
 const CACHE = 'boda-v13';
-const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icon.svg'];
+const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icon.svg', 'sello.png', 'always.mp3', 'conlamambera.png', 'historia.png', 'ruben.png', 'paula.png', 'portada.png', 'toddy.png', 'iglesia.png', 'bonjovi.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => {})))));
