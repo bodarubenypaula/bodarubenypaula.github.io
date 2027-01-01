@@ -9,7 +9,7 @@
   "theme_color": "#d3b05a",
   "lang": "es",
   "icons": [
-    { "src": "sello.jpg", "sizes": "any", "type": "image/jpg", "purpose": "any" },
-    { "src": "sello.jpg", "sizes": "any", "type": "image/jpg", "purpose": "maskable" }
+    { "src": "sello.png", "sizes": "any", "type": "image/png", "purpose": "any" },
+    { "src": "sello.png", "sizes": "any", "type": "image/png", "purpose": "maskable" }
   ]
 }
