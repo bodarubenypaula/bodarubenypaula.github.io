@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paula & Ruben ♥ Nuestra boda</title>
+<title>Paula & Ruben ❤ Nuestra boda</title>
 <meta name="theme-color" content="#fbf8f1">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="sello.png" type="image/png">
+<link rel="icon" href="sello.png">
 <link rel="apple-touch-icon" href="sello.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,9 +63,9 @@ p{max-width:44ch;margin:0 auto 14px}
 #sello::after{content:"";position:absolute;inset:9px;border-radius:inherit;border:1.5px solid rgba(255,255,255,.35)}
 #sello::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--acento);animation:anillo 2s ease-out infinite}
 #sello svg{width:54%;height:54%}
-#sello.con-img{width:min(46vw,190px);height:min(46vw,190px);background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+#sello.con-img{display:block;padding:0;width:min(46vw,190px);height:min(46vw,190px);background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
 #sello.con-img::after{display:none}
-#sello.con-img img{width:100%;height:100%;object-fit:contain;display:block}
+#sello.con-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
 #portada .toca{position:absolute;z-index:3;bottom:10%;left:0;right:0;text-align:center;color:var(--primario);font-size:1.25rem;font-weight:500}
 #portada .nombre-inv{position:absolute;z-index:3;top:5%;left:0;right:0;text-align:center;color:var(--primario);font:italic 1.8rem var(--fuente-titulo);padding:0 20px}
 #portada.abierta{opacity:0;visibility:hidden;cursor:default}
@@ -115,6 +115,8 @@ p{max-width:44ch;margin:0 auto 14px}
 .vest{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .vest div{background:var(--papel);border-radius:14px;padding:22px 10px;box-shadow:0 6px 18px rgba(85,107,47,.14)}
 .vest .ilus{height:120px;border-radius:10px;background:linear-gradient(180deg,var(--primario-suave),transparent);margin-bottom:10px;display:grid;place-items:center;font-size:.8rem;color:var(--primario)}
+.vest .ilus.con-foto{height:auto!important;background:none!important}
+.vest .ilus img{width:100%;height:auto;max-height:280px;object-fit:contain;display:block}
 .vest div:last-child .ilus{background:linear-gradient(180deg,var(--acento-suave),transparent);color:var(--acento)}
 
 /* ===== RSVP ===== */
@@ -150,6 +152,7 @@ h2.vis::after{transform:scaleX(1)}
 #petalos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 #cv-juego{display:block;width:100%;max-width:480px;aspect-ratio:480/220;margin:18px auto;border-radius:16px;background:var(--papel);box-shadow:0 8px 26px rgba(85,107,47,.16);touch-action:manipulation}
 .peque{font-size:.9rem;color:var(--tinta-suave)}
+.btn-saltar{width:100%;min-height:68px;font-size:1.5rem;margin:12px 0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .caja{background:var(--papel);border-radius:16px;padding:20px;box-shadow:0 8px 26px rgba(85,107,47,.16);margin:16px 0}
 .caja input{margin:10px 0}
 .opc{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--primario-suave);background:var(--fondo);font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
@@ -187,7 +190,7 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
       <div class="fl fl-tl"></div>
     </div>
     <button id="sello" aria-label="Abrir invitación"><svg viewBox="0 0 40 40" aria-hidden="true" fill="#F8EAD3" stroke="#F8EAD3" stroke-linecap="round"><path d="M20 35V10" fill="none" stroke-width="1.5"/><ellipse cx="13" cy="26" rx="6" ry="2.6" transform="rotate(-45 13 26)"/><ellipse cx="27" cy="26" rx="6" ry="2.6" transform="rotate(45 27 26)"/><ellipse cx="13" cy="18" rx="6" ry="2.6" transform="rotate(-45 13 18)"/><ellipse cx="27" cy="18" rx="6" ry="2.6" transform="rotate(45 27 18)"/><ellipse cx="20" cy="8" rx="2.4" ry="5"/></svg></button>
-    <div class="toca"> Toca el sobre para abrirlo</div>
+    <div class="toca">👆 Toca el sobre para abrirlo</div>
   </div>
 </div>
 
@@ -201,12 +204,17 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
 
   <section id="historia">
     <h2>Y ahora, <em>para siempre</em></h2>
-    <p data-b="frase1">[Frase 1: cómo empezó su historia]</p>
+    <p class="frase" data-b="frase1">[Frase 1: cómo empezó su historia]</p>
     <div class="foto" id="foto-historia">[ Foto 2 ]</div>
     <p data-b="frase2">[Frase 2: unas líneas de los novios a sus invitados]</p>
     <p data-b="frase3">[Frase 3: con la bendición de Dios y de nuestras familias…]</p>
   </section>
-  
+
+  <section id="personal" hidden>
+    <p class="frase" id="p-msg"></p>
+    <div class="foto" id="p-foto" hidden></div>
+  </section>
+
   <section id="fecha">
     <h2>Hay un día que <em>ya es nuestro</em></h2>
     <div class="cal"><h3>Febrero 2027</h3><div class="cal-grid" id="cal"></div><p style="margin-top:14px" data-b="horaTexto">Sábado, 7:00 de la noche</p></div>
@@ -227,22 +235,20 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
   <section id="vestimenta">
     <h2>Código de <em>vestimenta</em></h2>
     <p><b style="font-weight:500">Formal.</b> <span data-b="vestNota">Te sugerimos tonos suaves; evita el blanco.</span></p>
-    <!--<div class="vest">
-      <div><div class="ilus"></div>Él</div>
-      <div><div class="ilus"></div>Ella</div>
-    </div>-->
+    <div class="vest">
+      <div><div class="ilus" id="ilus-h"></div>Él</div>
+      <div><div class="ilus" id="ilus-m"></div>Ella</div>
+    </div>
   </section>
-  <section id="personal" hidden>
-    <p class="frase" id="p-msg"></p>
-    <div class="foto" id="p-foto" hidden></div>
-  </section>
+
   <section id="rsvp">
     <h2>¿Nos <em>acompañas?</em></h2>
     <p>Confirma tu asistencia para que podamos apartarte un lugar.</p>
     <form id="form-rsvp">
       <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
       <label>¿Vas a asistir?<select name="asiste"><option value="Asiste">Sí, ahí estaré</option><option value="No asiste">No podré ir</option></select></label>
-      
+      <p id="cupos-info" class="frase" style="text-align:center;margin:4px 0"></p>
+      <input type="hidden" name="personas" value="1">
       <label>Mensaje para los novios (opcional)<textarea name="mensaje" rows="3"></textarea></label>
       <button class="btn" type="submit">Enviar confirmación</button>
       <p id="msg-rsvp" role="status"></p>
@@ -275,7 +281,8 @@ dialog::backdrop{background:rgba(40,35,25,.62)}
 <dialog id="dlg-juego">
   <button class="cerrar" aria-label="Cerrar">✕</button>
   <canvas id="cv-juego" width="480" height="220"></canvas>
-  <p class="peque">Toca la pantalla o pulsa espacio para saltar. Recoge flores, esquiva los engranes y ¡cuidado con los fosos!</p>
+  <button class="btn btn-saltar" id="btn-saltar" hidden>⬆ SALTAR</button>
+  <p class="peque">Pulsa el botón SALTAR (o la barra espaciadora) para saltar. Recoge flores, esquiva los engranes y ¡cuidado con los fosos!</p>
   <button class="btn" id="btn-juego">Jugar</button>
   <div class="caja" id="juego-fin" hidden></div>
 </dialog>
@@ -299,7 +306,7 @@ const CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/PP3opaZPNJJxfbcn7',
   fechaISO: '2027-02-06T19:00:00-04:00', // hora de Venezuela (UTC-4)
   anio: 2027, mes: 2, dia: 6,            // para el calendario
-  vestNota: 'Por cortesía hacia los novios, agradecemos reservar el blanco y sus tonalidades claras',
+  vestNota: 'Formal. Por cortesía hacia los novios, agradecemos reservar el blanco y sus tonalidades claras',
   frase1: 'De un libro de termodinámica al altar: comprobamos que, en el sistema correcto, el amor no tiene pérdidas de energía',
   frase2: 'Con el corazón lleno de gratitud y el alma en calma, queremos compartir contigo el inicio de nuestro para siempre',
   frase3: 'Que lo que Dios y la UNEXPO una no pueda nada separarlo',
@@ -321,6 +328,7 @@ const CONFIG = {
   // Fotos: pon la ruta, ej. 'img/principal.jpg'. Vacío = se ve el placeholder.
   fotos: { principal: 'portada.png', historia: 'historia.png', cierre: 'conlamambera.png', iglesia: 'iglesia.png' },
   sello: 'sello.png',
+  vestimenta: { hombre:'formal_hombre.jpg', mujer:'formal_mujer.jpg' }, // ejemplos de ropa formal
   musica: 'always.mp3',        
   rsvpUrl: 'https://script.google.com/macros/s/AKfycbwYmpPTxJuiK00chVl9m_tDQKJh_Klf7FAO88DqrWutVQ_feKMdpIjbRGzqU8L_L6du/exec',
   vapidPublicKey: '' // clave pública para notificaciones push
@@ -341,7 +349,7 @@ if(inv && CONFIG.rsvpUrl){
     document.getElementById('nombre-inv').textContent=g.nombre;window.nombreInv=g.nombre;
     const f=document.getElementById('form-rsvp');
     f.nombre.value=g.nombre;
-    if(g.cupos){ f.personas.max=g.cupos; f.personas.value=g.personas||g.cupos; }
+    if(g.cupos){ f.personas.value=g.cupos; document.getElementById('cupos-info').textContent='Invitación válida para '+g.cupos+(Number(g.cupos)===1?' persona':' personas'); }
     if(g.estado==='Asiste'||g.estado==='No asiste')
       document.getElementById('msg-rsvp').textContent='Ya tenemos tu respuesta ('+g.estado.toLowerCase()+'). Puedes cambiarla cuando quieras.';
     if(g.mensaje||g.foto){
@@ -435,6 +443,8 @@ function musica(on){sonando=on;btnMus.textContent=on?'\ud83d\udd0a':'\ud83d\udd0
 })();
 
 /* ---- Portada ---- */
+[['hombre','ilus-h','hombre'],['mujer','ilus-m','mujer']].forEach(([k,id,t])=>{const u=(CONFIG.vestimenta||{})[k];if(!u)return;
+  const im=new Image();im.alt='Vestimenta formal para '+t;im.onload=()=>{const d=document.getElementById(id);d.replaceChildren(im);d.classList.add('con-foto');};im.src=u;});
 {const sb=document.getElementById('sello'),im=new Image();im.alt='';
   im.onload=()=>{sb.classList.add('con-img');sb.replaceChildren(im);};if(CONFIG.sello)im.src=CONFIG.sello;}
 let abierta=false;
@@ -538,17 +548,17 @@ ranking('juego',document.getElementById('rank-juego'));ranking('quiz',document.g
     for(let x=420;x<L-300;x+=250+Math.random()*180){if(Math.abs(x-L/2)<220||Math.abs(x-L*.75)<260)continue;
       if(x>L*.66&&Math.random()<.5)obs.push({x,w:56});else obs.push({x,r:13+Math.random()*5});flo.push({x:x-70+Math.random()*140,y:SUELO-40-Math.random()*55,t:0});}
     const XT=L*.75;obs.push({x:XT-25,r:13},{x:XT+25,r:13});flo.push({x:XT,y:SUELO-68,t:0,g:1}); // Toddy entre dos engranes muy juntos
-    dist=0;y=SUELO;vy=0;vidas=3;flores=0;inv=0;cam=0;camT=0;camV=0;ghT=0;est='play';fin.hidden=true;btn.hidden=true;ult=performance.now();requestAnimationFrame(loop);}
+    dist=0;y=SUELO;vy=0;vidas=3;flores=0;inv=0;cam=0;camT=0;camV=0;ghT=0;est='play';fin.hidden=true;btn.hidden=true;bs.hidden=false;ult=performance.now();requestAnimationFrame(loop);}
   function saltar(){if(est==='play'&&y>=SUELO)vy=-10.5;}
-  cv.addEventListener('pointerdown',saltar);
+  const bs=document.getElementById('btn-saltar');bs.addEventListener('pointerdown',e=>{e.preventDefault();saltar();});
   addEventListener('keydown',e=>{if(est==='play'&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();saltar();}});
   btn.onclick=init;
   const dlg=document.getElementById('dlg-juego');document.getElementById('abrir-juego').onclick=()=>{dlg.showModal();dibuja();};
-  dlg.addEventListener('close',()=>{est='idle';fin.hidden=true;btn.hidden=false;btn.textContent='Jugar';dibuja();});
+  dlg.addEventListener('close',()=>{est='idle';fin.hidden=true;bs.hidden=true;btn.hidden=false;btn.textContent='Jugar';dibuja();});
   function terminar(gano){est='fin';const pts=flores*10+(gano?50+vidas*20:0);
     fin.hidden=false;fin.replaceChildren();const h=document.createElement('p');
     h.textContent=(gano?'¡Llegaste con Paula! ':'Casi… ')+pts+' puntos';fin.appendChild(h);
-    panelPuntos(fin,'juego',pts,document.getElementById('rank-juego'));btn.hidden=false;btn.textContent='Jugar de nuevo';}
+    panelPuntos(fin,'juego',pts,document.getElementById('rank-juego'));bs.hidden=true;btn.hidden=false;btn.textContent='Jugar de nuevo';}
   function cabeza(k,x,yc,s,pelo){
     if(img[k]){c.save();if(J.recorteCircular!==false){c.beginPath();c.arc(x,yc,s/2,0,6.283);c.clip();}c.drawImage(img[k],x-s/2,yc-s/2,s,s);c.restore();}
     else{c.fillStyle='#e8b894';c.beginPath();c.arc(x,yc,s*.32,0,6.283);c.fill();c.fillStyle=pelo;c.beginPath();c.arc(x,yc-2,s*.32,3.4,6.0);c.fill();}}
